@@ -1,21 +1,3 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="rynajo, cantor e compositor independente. Desórbita ao vivo, pré-save de Me Promete e contratação de shows.">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta name="theme-color" content="#0a0604">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://rynajo.com.br/">
-<meta property="og:title" content="rynajo · Desórbita ao vivo">
-<meta property="og:description" content="Cantor e compositor independente. Desórbita ao vivo em São Paulo, pré-save de Me Promete e contratação de shows.">
-<meta property="og:image" content="https://rynajo.com.br/img/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
 <title>rynajo</title>
 <script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -40,7 +22,7 @@
 html{scroll-behavior:smooth}
 html,body{max-width:100%;overflow-x:hidden}
 @supports (overflow-x:clip){html,body{overflow-x:clip}}
-body{margin:0;background:var(--black);color:var(--paper);font-family:var(--f-body);font-size:17px;line-height:1.6}
+body{background:var(--black);color:var(--paper);font-family:var(--f-body);font-size:17px;line-height:1.6}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
@@ -132,6 +114,9 @@ h2.disp{font-size:clamp(48px,8vw,104px);line-height:1.13}
 .date p{margin:0;color:var(--ash);font-size:15px}
 .date.soon .d{color:var(--ash)}
 .date.soon h3{color:var(--ash)}
+.date.past .d,.date.past h3,.date.past p{opacity:.45}
+.date.past .d{color:var(--ash)}
+.date.past s{text-decoration-thickness:3px;text-decoration-color:var(--orange)}
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--rule);color:var(--ash);border-radius:999px;padding:8px 14px;white-space:nowrap}
 @media (max-width:700px){.date{grid-template-columns:1fr;gap:10px}.date .d{font-size:44px}}
 
@@ -285,8 +270,6 @@ footer small{color:var(--ash)}
 footer .big .w:last-child{color:var(--orange)}
 @media (prefers-reduced-motion:reduce){.anim [data-r],.anim .wsplit .w{opacity:1!important;transform:none!important;transition:none}.hero-bg,.full-bg{translate:none;scale:none}}
 </style>
-</head>
-<body>
 
 <div class="scrollbar" aria-hidden="true"></div>
 <nav>
@@ -412,7 +395,7 @@ footer .big .w:last-child{color:var(--orange)}
 <section id="agenda">
   <div class="wrap">
     
-    <h2 class="disp">Próximos shows</h2>
+    <h2 class="disp">Shows</h2>
     <div class="dates">
       <div class="date">
         <div class="d">03.12<small>QUINTA · 2026</small></div>
@@ -429,6 +412,14 @@ footer .big .w:last-child{color:var(--orange)}
           <p>Quer levar rynajo pra sua cidade, casa ou festival?</p>
         </div>
         <a class="btn ghost" href="#contratar">Levar o show</a>
+      </div>
+      <div class="date past">
+        <div class="d">27.11<small>SEXTA · 2026</small></div>
+        <div class="info">
+          <h3><s>Desórbita · Arteria Loft</s></h3>
+          <p>Sextas de Rock #44 · São Paulo · já rolou</p>
+        </div>
+        <a class="btn ghost" href="#fotos">Ver fotos</a>
       </div>
     </div>
   </div>
@@ -621,6 +612,3 @@ document.querySelectorAll('.copy').forEach(function(b){
   });
 });
 </script>
-
-</body>
-</html>
