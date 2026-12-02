@@ -142,7 +142,10 @@ h2.disp{font-size:clamp(48px,8vw,104px);line-height:1.13}
 .cd span{display:block;margin-top:6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
 #ps-desc strong{color:var(--paper);font-weight:600}
 .presave{background:radial-gradient(ellipse 70% 90% at 20% 50%,#3a1605 0%,var(--ember) 55%,var(--black) 100%)}
-.ps-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.ps-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.vis{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(255,106,19,.25)}
+.vis iframe{width:100%;height:100%;border:0;display:block}
+.btn.free{cursor:default;pointer-events:none}
 .media{display:flex;gap:18px;align-items:flex-end;justify-content:center}
 .phone{flex:0 1 270px;min-width:0;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:6px solid #1d120c;background:#000;box-shadow:0 30px 80px rgba(255,106,19,.25)}
 .phone{position:relative}
@@ -207,7 +210,7 @@ h2.disp{font-size:clamp(48px,8vw,104px);line-height:1.13}
 .crew{}
 .crew-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .crew-sub{margin:0;color:var(--ash);font-size:15px}
-.crew-list{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.crew-list{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:12px}
 .person{display:flex;flex-direction:column;gap:6px;padding:22px;border:1px solid var(--rule);border-radius:10px;text-decoration:none;background:rgba(10,6,4,.5);transition:border-color .2s}
 .person:hover{border-color:var(--orange)}
 .person .name{font-family:var(--f-display);text-transform:uppercase;font-size:30px;line-height:1.1}
@@ -216,6 +219,23 @@ h2.disp{font-size:clamp(48px,8vw,104px);line-height:1.13}
 @media (max-width:860px){.crew-list{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.crew-list{grid-template-columns:1fr}}
 
+.fotos-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.fotos-head p{margin:0;color:var(--ash);font-size:15px;max-width:36ch}
+.fotos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;grid-auto-flow:dense}
+.ft{display:block;padding:0;border:0;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:3/2;cursor:zoom-in}
+.ft.big{grid-column:span 2;grid-row:span 2}
+.ft.big{aspect-ratio:auto}
+.ft.big.r{grid-column:3/span 2}
+.ft img,.ft video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
+.ft:hover img{transform:scale(1.04)}
+.ft.vid{cursor:default}
+@media (max-width:860px){.fotos-grid{grid-template-columns:1fr 1fr;gap:8px}.ft.big,.ft.big.r{grid-column:span 2;grid-row:auto;aspect-ratio:3/2}}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,6,4,.94);display:flex;align-items:center;justify-content:center;padding:24px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lb button{position:absolute;background:none;border:0;color:var(--paper);font-size:44px;line-height:1;cursor:pointer;padding:12px 16px;opacity:.8}
+.lb button:hover{opacity:1;color:var(--orange)}
+.lb-x{top:8px;right:8px}.lb-prev{left:4px;top:50%;translate:0 -50%}.lb-next{right:4px;top:50%;translate:0 -50%}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:56px}
 .gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
 @media (max-width:700px){.gallery{grid-template-columns:1fr}}
@@ -277,9 +297,10 @@ footer .big .w:last-child{color:var(--orange)}
       <li><a href="#ouvir">Ouvir</a></li>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#show">O show</a></li>
+      <li><a href="#fotos">Fotos</a></li>
       <li><a href="#contratar">Contratar</a></li>
     </ul>
-    <a class="pill" href="https://lets.events/e/sextas-de-rock-44">Ingressos</a>
+    <a class="pill" href="#agenda">Agenda</a>
   </div>
 </nav>
 
@@ -372,10 +393,10 @@ footer .big .w:last-child{color:var(--orange)}
 </svg></h1>
         <span class="ao-vivo">ao vivo</span>
       </div>
-      <p class="when"><span>27.11</span>São Paulo · 22h15</p>
+      <p class="when"><span>03.12</span>Terra Mamma · 20h</p>
       <div class="btns">
-        <a class="btn solid" href="https://lets.events/e/sextas-de-rock-44">Comprar ingresso</a>
-        <a class="btn ghost" href="https://onerpm.link/122218138229">Pré-save Me Promete</a>
+        <a class="btn solid" href="#agenda">Ver agenda</a>
+        <a class="btn ghost" href="#ouvir">Ouvir Me Promete</a>
       </div>
     </div>
   </div>
@@ -394,12 +415,12 @@ footer .big .w:last-child{color:var(--orange)}
     <h2 class="disp">Próximos shows</h2>
     <div class="dates">
       <div class="date">
-        <div class="d">27.11<small>SEXTA · 2026</small></div>
+        <div class="d">03.12<small>QUINTA · 2026</small></div>
         <div class="info">
-          <h3>Desórbita · São Paulo</h3>
-          <p>Sextas de Rock #44 · R. da Consolação, 2264, Consolação · portas 19h, show 22h15</p>
+          <h3>Terra Mamma</h3>
+          <p>A partir das 20h</p>
         </div>
-        <a class="btn orange" href="https://lets.events/e/sextas-de-rock-44">Ingressos</a>
+        <span class="btn ghost free">Entrada gratuita</span>
       </div>
       <div class="date soon">
         <div class="d">26/27<small>TURNÊ</small></div>
@@ -416,19 +437,13 @@ footer .big .w:last-child{color:var(--orange)}
 <section class="presave grain" id="ouvir">
   <div class="wrap ps-grid">
     <div class="media">
-      <div class="phone">
-        <video id="ps-video" src="img/me-promete-presave.mp4" poster="img/me-promete-poster.jpg" autoplay muted loop playsinline aria-label="Vídeo do pré-save de Me Promete"></video>
-        <button class="sound" id="ps-sound" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-lbl">Ligar som</span></button>
-        <div class="prog" aria-hidden="true"><span id="ps-prog"></span></div>
-      </div>
-      <div class="cover"><img src="img/capa-me-promete.jpg" alt="Capa do single Me Promete: silhueta de rynajo contra luz laranja" width="900" height="900"><small>Capa · Me Promete</small></div>
+      <div class="vis"><iframe src="https://www.youtube-nocookie.com/embed/v-SqYSVRfAY?rel=0" title="Me Promete (visualizer) · rynajo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     </div>
     <div class="ps-text">
       
-      <h2 class="disp">Me Promete tá chegando</h2>
-      <p id="ps-desc">Sai dia <strong>27.11, às 22h30</strong>, na mesma noite do Desórbita. Faz o pré-save que ela cai na sua biblioteca assim que sair.</p>
-      <div class="cd" id="cd" aria-label="Contagem regressiva para o lançamento"><div><b data-u="d">--</b><span>dias</span></div><div><b data-u="h">--</b><span>horas</span></div><div><b data-u="m">--</b><span>min</span></div><div><b data-u="s">--</b><span>seg</span></div></div>
-      <a class="btn orange" href="https://onerpm.link/122218138229">Fazer pré-save</a>
+      <h2 class="disp">Me Promete já saiu</h2>
+      <p id="ps-desc">O visualizer acabou de chegar. Dá o play aqui ou ouve no seu app favorito.</p>
+      <a class="btn orange" href="https://onerpm.link/122218138229">Ouvir agora</a>
       <p class="listen"><span>Ouça e me acompanhe:</span> <a href="https://open.spotify.com/artist/2BeIMZBJkyBswOWjA7dFks">Spotify</a> · <a href="https://www.youtube.com/channel/UCBmjd_giaxYRRkeBwo0rhnA">YouTube</a> · <a href="https://instagram.com/rynaj0">Instagram</a> · <a href="https://tiktok.com/@rynajo">TikTok</a> · <a href="http://twitter.com/rynajo_">X</a> · <a href="https://linktr.ee/rynajo">Todos os links</a></p>
     </div>
   </div>
@@ -458,14 +473,31 @@ footer .big .w:last-child{color:var(--orange)}
   </div>
 </section>
 
+<section class="fotos" id="fotos">
+  <div class="wrap">
+    <div class="fotos-head"><h2 class="disp">Foi assim</h2><p>O primeiro Desórbita, na Arteria Loft. 27.11.2026, São Paulo.</p></div>
+    <div class="fotos-grid">
+      <button type="button" class="ft big" data-full="img/show-01.jpg" aria-label="Ampliar foto: rynajo cantando no microfone, com o guitarrista ao lado e uma zebra projetada no telão"><img src="img/show-01.jpg" alt="rynajo cantando no microfone, com o guitarrista ao lado e uma zebra projetada no telão" loading="lazy" width="1600" height="1070"></button>
+      <button type="button" class="ft" data-full="img/show-02.jpg" aria-label="Ampliar foto: rynajo cantando de olhos fechados, segurando o microfone"><img src="img/show-02.jpg" alt="rynajo cantando de olhos fechados, segurando o microfone" loading="lazy" width="1600" height="1070"></button>
+      <button type="button" class="ft" data-full="img/show-03.jpg" aria-label="Ampliar foto: rynajo dançando no palco sob luz rosa"><img src="img/show-03.jpg" alt="rynajo dançando no palco sob luz rosa" loading="lazy" width="1600" height="1070"></button>
+      <button type="button" class="ft" data-full="img/show-04.jpg" aria-label="Ampliar foto: rynajo e o guitarrista no palco, com o telão ao fundo"><img src="img/show-04.jpg" alt="rynajo e o guitarrista no palco, com o telão ao fundo" loading="lazy" width="1600" height="1070"></button>
+      <div class="ft vid"><video src="img/show-video.mp4" poster="img/show-video.jpg" autoplay muted loop playsinline aria-label="Trecho do show: rynajo no microfone"></video></div>
+      <button type="button" class="ft big r" data-full="img/show-05.jpg" aria-label="Ampliar foto: A banda inteira no palco da Arteria Loft: violino, guitarras, bateria e rynajo no centro"><img src="img/show-05.jpg" alt="A banda inteira no palco da Arteria Loft: violino, guitarras, bateria e rynajo no centro" loading="lazy" width="1600" height="1070"></button>
+      <button type="button" class="ft" data-full="img/show-06.jpg" aria-label="Ampliar foto: Violinista e guitarrista tocando sob luz roxa"><img src="img/show-06.jpg" alt="Violinista e guitarrista tocando sob luz roxa" loading="lazy" width="1600" height="1070"></button>
+      <button type="button" class="ft" data-full="img/show-07.jpg" aria-label="Ampliar foto: Banda rindo entre uma música e outra, com prédios projetados no telão"><img src="img/show-07.jpg" alt="Banda rindo entre uma música e outra, com prédios projetados no telão" loading="lazy" width="1600" height="1070"></button>
+      <button type="button" class="ft" data-full="img/show-08.jpg" aria-label="Ampliar foto: Baixista tocando de perto, na penumbra"><img src="img/show-08.jpg" alt="Baixista tocando de perto, na penumbra" loading="lazy" width="1600" height="1070"></button>
+      <button type="button" class="ft" data-full="img/show-10.jpg" aria-label="Ampliar foto: rynajo com amigos na calçada depois do show, sorrindo"><img src="img/show-10.jpg" alt="rynajo com amigos na calçada depois do show, sorrindo" loading="lazy" width="1600" height="1070"></button>
+    </div>
+  </div>
+  <div class="lb" id="lb" hidden><button type="button" class="lb-x" aria-label="Fechar">×</button><button type="button" class="lb-nav lb-prev" aria-label="Foto anterior">‹</button><img alt=""><button type="button" class="lb-nav lb-next" aria-label="Próxima foto">›</button></div>
+</section>
+
 <section class="show grain" id="equipe">
   <div class="wrap">
     <div class="crew">
       <div class="crew-head"><div><h2 class="disp">Quem toca comigo</h2></div><p class="crew-sub">A banda do Desórbita.</p></div>
       <div class="crew-list">
         <a class="person" href="https://instagram.com/xicaracaferuim"><span class="name">Tom</span><span class="handle">@xicaracaferuim</span></a>
-        <a class="person" href="https://instagram.com/marinagama_"><span class="name">Marina Gama</span><span class="handle">@marinagama_</span></a>
-        <a class="person" href="https://instagram.com/matheusocoelho_"><span class="name">Matheus Coelho</span><span class="handle">@matheusocoelho_</span></a>
         <a class="person" href="https://instagram.com/bartzzzz"><span class="name">Henrique Barreto</span><span class="handle">@bartzzzz</span></a>
       </div>
     </div>
@@ -516,12 +548,12 @@ footer .big .w:last-child{color:var(--orange)}
   });
   mark('.sec-label','left');
   mark('.date','left',.15,.1);
-  mark('.media .phone','tilt');mark('.media .cover','scale',0,.25);
+  mark('.media .vis','scale');
   mark('.ps-text > p:not(.sec-label), .ps-text > .btn','',.1,.2);
   mark('.listen','',0,.35);
   mark('.full .prose > p:not(.sec-label):not(.quote), .full .tags','left',.12,.25);
   mark('.crew-sub','left');mark('.person','',.1,.1);
-  mark('.gallery img','scale',.15);
+  mark('.ft','scale',.06,.1);
   mark('.booking .lede','',0,.2);mark('.cols > div','',.12,.3);mark('.card','tilt',0,.2);
   mark('footer .socials, footer small','',.1,.3);
   if(!anim)return;
@@ -569,11 +601,17 @@ footer .big .w:last-child{color:var(--orange)}
   })},{threshold:.55}).observe(v)}
   ui();
 })();
-(function(){var c=document.getElementById('cd');if(!c)return;var T=Date.parse('2026-11-27T22:30:00-03:00'),el={};c.querySelectorAll('b').forEach(function(b){el[b.dataset.u]=b});
-  function z(n){return n<10?'0'+n:''+n}
-  function t(){var r=Math.max(0,Math.floor((T-Date.now())/1000));if(r<=0){c.style.display='none';var d=document.getElementById('ps-desc');d.innerHTML='Já tá em todas as plataformas. Espero que você goste.';var b=document.querySelector('.ps-text .btn.orange');if(b)b.textContent='Ouvir agora';var h=document.querySelector('.ps-text h2');if(h)h.textContent='Me Promete já saiu';return}
-    el.d.textContent=z(Math.floor(r/86400));el.h.textContent=z(Math.floor(r%86400/3600));el.m.textContent=z(Math.floor(r%3600/60));el.s.textContent=z(r%60);setTimeout(t,1000)}
-  t()})();
+
+(function(){var lb=document.getElementById('lb');if(!lb)return;var im=lb.querySelector('img'),bs=[].slice.call(document.querySelectorAll('.fotos-grid button.ft')),cur=0,last=null;
+  function show(i){cur=(i+bs.length)%bs.length;im.src=bs[cur].dataset.full;im.alt=bs[cur].querySelector('img').alt}
+  function open(i){last=document.activeElement;show(i);lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.lb-x').focus()}
+  function close(){lb.hidden=true;document.documentElement.style.overflow='';if(last)last.focus()}
+  bs.forEach(function(b,i){b.addEventListener('click',function(){open(i)})});
+  lb.querySelector('.lb-x').onclick=close;lb.querySelector('.lb-prev').onclick=function(e){e.stopPropagation();show(cur-1)};lb.querySelector('.lb-next').onclick=function(e){e.stopPropagation();show(cur+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+  var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null});
+})();
 document.querySelectorAll('.copy').forEach(function(b){
   b.addEventListener('click',function(){
     var el=document.getElementById(b.dataset.copy),t=el.textContent.trim();
